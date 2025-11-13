@@ -1,0 +1,180 @@
+{
+  "name": "random-quotee",
+  "displayName": "Random Quotee",
+  "description": "Displays random inspirational quotes from famous historical figures",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.101.2"
+  },
+  "categories": [
+    "Other",
+    "Visualization",
+    "Education"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:random-quotee.showQuote",
+    "onCommand:random-quotee.showStats",
+    "onCommand:random-quotee.searchByAuthor"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "random-quotee.showQuote",
+        "title": "Show Random Quote",
+        "category": "Random Quotee",
+        "icon": "$(quote)"
+      },
+      {
+        "command": "random-quotee.showStats",
+        "title": "Show Quotes Statistics",
+        "category": "Random Quotee",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "random-quotee.searchByAuthor",
+        "title": "Search Quotes by Author",
+        "category": "Random Quotee",
+        "icon": "$(search)"
+      },
+      {
+        "command": "random-quotee.showByCategory",
+        "title": "Show Quotes by Category",
+        "category": "Random Quotee",
+        "icon": "$(list-filter)"
+      }
+    ],
+    "menus": {
+      "command-palette": [
+        {
+          "command": "random-quotee.showQuote"
+        },
+        {
+          "command": "random-quotee.showStats"
+        },
+        {
+          "command": "random-quotee.searchByAuthor"
+        },
+        {
+          "command": "random-quotee.showByCategory"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Random Quotee",
+      "properties": {
+        "randomQuotee.autoShowOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically show a random quote when VS Code starts"
+        },
+        "randomQuotee.showNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show quotes as notification popups"
+        },
+        "randomQuotee.quoteInterval": {
+          "type": "number",
+          "default": 0,
+          "description": "Auto-show quotes at interval (minutes, 0 = disabled)"
+        },
+        "randomQuotee.categories": {
+          "type": "array",
+          "default": [
+            "философия",
+            "успех",
+            "наука",
+            "бизнес",
+            "равенство",
+            "управление",
+            "технологии",
+            "мотивация",
+            "карьера",
+            "жизнь",
+            "лидерство",
+            "обучение",
+            "мудрость"
+          ],
+          "description": "Categories of quotes to display",
+          "items": {
+            "type": "string"
+          }
+        },
+        "randomQuotee.defaultCategory": {
+          "type": "string",
+          "default": "all",
+          "description": "Default category for random quotes",
+          "enum": [
+            "all",
+            "философия",
+            "успех",
+            "наука",
+            "бизнес",
+            "равенство",
+            "управление",
+            "технологии",
+            "мотивация",
+            "карьера",
+            "жизнь",
+            "лидерство",
+            "обучение",
+            "мудрость"
+          ]
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "random-quotee.showQuote",
+        "key": "ctrl+shift+q",
+        "mac": "cmd+shift+q",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.105.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.46.3",
+    "eslint": "^9.39.1",
+    "esbuild": "^0.27.0",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/random-quotee"
+  },
+  "publisher": "your-publisher-name",
+  "keywords": [
+    "quotes",
+    "inspiration",
+    "motivation",
+    "random",
+    "history",
+    "wisdom"
+  ],
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/your-username/random-quotee/issues"
+  },
+  "homepage": "https://github.com/your-username/random-quotee#readme"
+}
